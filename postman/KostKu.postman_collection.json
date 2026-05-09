@@ -1,0 +1,306 @@
+{
+  "info": {
+    "name": "KostKu API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" },
+    { "key": "kostId", "value": "1" },
+    { "key": "roomId", "value": "1" },
+    { "key": "photoId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/register", "host": ["{{baseUrl}}"], "path": ["api", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Seeker One\",\n  \"email\": \"seeker1@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"081234567890\",\n  \"role\": \"seeker\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/api/login", "host": ["{{baseUrl}}"], "path": ["api", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"owner1@example.com\",\n  \"password\": \"password\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Auth User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/user", "host": ["{{baseUrl}}"], "path": ["api", "user"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/logout", "host": ["{{baseUrl}}"], "path": ["api", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kosts",
+      "item": [
+        {
+          "name": "List Kosts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/kosts?city=Bandung&type=putra&min_price=500000&max_price=2500000",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "kosts"],
+              "query": [
+                { "key": "city", "value": "Bandung" },
+                { "key": "type", "value": "putra" },
+                { "key": "min_price", "value": "500000" },
+                { "key": "max_price", "value": "2500000" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Kost (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/kosts", "host": ["{{baseUrl}}"], "path": ["api", "kosts"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kost Nyaman\",\n  \"description\": \"Dekat kampus\",\n  \"address\": \"Jl. Sudirman No. 1\",\n  \"city\": \"Bandung\",\n  \"province\": \"Jawa Barat\",\n  \"latitude\": -6.9175,\n  \"longitude\": 107.6191,\n  \"type\": \"putra\",\n  \"facilities\": [1,2,3]\n}"
+            }
+          }
+        },
+        {
+          "name": "Show Kost",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/kosts/{{kostId}}", "host": ["{{baseUrl}}"], "path": ["api", "kosts", "{{kostId}}"] }
+          }
+        },
+        {
+          "name": "Update Kost (Owner)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/kosts/{{kostId}}", "host": ["{{baseUrl}}"], "path": ["api", "kosts", "{{kostId}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Update deskripsi\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Kost (Owner)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/kosts/{{kostId}}", "host": ["{{baseUrl}}"], "path": ["api", "kosts", "{{kostId}}"] }
+          }
+        },
+        {
+          "name": "My Kosts (Owner)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/my-kosts", "host": ["{{baseUrl}}"], "path": ["api", "my-kosts"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rooms",
+      "item": [
+        {
+          "name": "List Rooms by Kost",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/kosts/{{kostId}}/rooms", "host": ["{{baseUrl}}"], "path": ["api", "kosts", "{{kostId}}", "rooms"] }
+          }
+        },
+        {
+          "name": "Create Room (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/kosts/{{kostId}}/rooms", "host": ["{{baseUrl}}"], "path": ["api", "kosts", "{{kostId}}", "rooms"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kamar 1\",\n  \"price\": 1200000,\n  \"is_available\": true,\n  \"size\": 12,\n  \"capacity\": 1,\n  \"description\": \"Kamar nyaman\",\n  \"facilities\": [1,2]\n}"
+            }
+          }
+        },
+        {
+          "name": "Show Room",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rooms/{{roomId}}", "host": ["{{baseUrl}}"], "path": ["api", "rooms", "{{roomId}}"] }
+          }
+        },
+        {
+          "name": "Update Room (Owner)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/rooms/{{roomId}}", "host": ["{{baseUrl}}"], "path": ["api", "rooms", "{{roomId}}"] },
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 1500000\n}" }
+          }
+        },
+        {
+          "name": "Delete Room (Owner)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rooms/{{roomId}}", "host": ["{{baseUrl}}"], "path": ["api", "rooms", "{{roomId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Photos",
+      "item": [
+        {
+          "name": "Upload Room Photo (multipart)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/rooms/{{roomId}}/photos", "host": ["{{baseUrl}}"], "path": ["api", "rooms", "{{roomId}}", "photos"] },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "photo", "type": "file", "src": "" },
+                { "key": "is_primary", "type": "text", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Room Photo",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/room-photos/{{photoId}}", "host": ["{{baseUrl}}"], "path": ["api", "room-photos", "{{photoId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Nearby Search",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/nearby?latitude=-6.9175&longitude=107.6191&radius=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search", "nearby"],
+              "query": [
+                { "key": "latitude", "value": "-6.9175" },
+                { "key": "longitude", "value": "107.6191" },
+                { "key": "radius", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter Search",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/search/filter?city=Bandung&min_price=500000&max_price=2500000&type=putra&facilities[]=1&facilities[]=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "search", "filter"],
+              "query": [
+                { "key": "city", "value": "Bandung" },
+                { "key": "min_price", "value": "500000" },
+                { "key": "max_price", "value": "2500000" },
+                { "key": "type", "value": "putra" },
+                { "key": "facilities[]", "value": "1" },
+                { "key": "facilities[]", "value": "2" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "List Favorites",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/favorites", "host": ["{{baseUrl}}"], "path": ["api", "favorites"] }
+          }
+        },
+        {
+          "name": "Toggle Favorite",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/favorites", "host": ["{{baseUrl}}"], "path": ["api", "favorites"] },
+            "body": { "mode": "raw", "raw": "{\n  \"kost_id\": {{kostId}}\n}" }
+          }
+        },
+        {
+          "name": "Remove Favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/favorites/{{kostId}}", "host": ["{{baseUrl}}"], "path": ["api", "favorites", "{{kostId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Facilities",
+      "item": [
+        {
+          "name": "List Facilities",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/api/facilities", "host": ["{{baseUrl}}"], "path": ["api", "facilities"] }
+          }
+        }
+      ]
+    }
+  ]
+}
